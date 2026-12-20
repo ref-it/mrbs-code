@@ -51,6 +51,7 @@ $vocab["create_new_booking"] = "Skapa ny bokning";
 $vocab["select_area"]        = "Välj område";
 $vocab["select_room"]        = "Välj rum";
 $vocab["all"]                = "<alla>";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Visa dag";
@@ -347,7 +348,6 @@ $vocab["action"]                = "Handling";
 $vocab["user"]                  = "Användare";
 $vocab["administrator"]         = "Administratör";
 $vocab["unknown"]               = "Okänd";
-$vocab["ok"]                    = "OK";
 $vocab["show_my_entries"]       = "Klicka för att visa alla dina aktuella bokningar";
 $vocab["no_users_initial"]      = "Inga användare finns i databasen. Tillåter initialt skapande av användare.";
 $vocab["no_users_create_first_admin"] = "Skapa en administrativ användare först. Därefter kan du logga in och skapa fler användare.";
@@ -528,7 +528,7 @@ $vocab["and_n_more"]         = "och ytterligare %s";  // %s rather than %d becau
 $vocab["sure"]               = "Är du säker?";
 $vocab["YES"]                = "JA";
 $vocab["NO"]                 = "NEJ";
-$vocab["delarea"]            = "Du måste ta bort alla rum i detta område innan du kan ta bort området!<p>";
+$vocab["delarea"]            = "Du måste ta bort alla rum i detta område innan du kan ta bort området!";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Om MRBS";
@@ -598,7 +598,6 @@ $vocab["events_not_imported"]         = "ej importerade händelser";
 // Used in DataTables
 $vocab["dt_all"]             = "Alla";
 $vocab["show_hide_columns"]  = "Visa / dölj kolumner";
-$vocab["restore_original"]   = "Återställ allt";
 // "csv" already defined above
 $vocab["excel"]              = "Excel";
 $vocab["pdf"]                = "PDF";

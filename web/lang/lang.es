@@ -55,10 +55,10 @@ $vocab["create_new_booking"] = "Crear nueva reserva";
 $vocab["select_area"]        = "Elegir área";
 $vocab["select_room"]        = "Elegir sala";
 $vocab["all"]                = "<Todas>";
-$vocab["registration_level_limited"]              = ' [%1$d/%2$d]';
-$vocab["registration_level_limited_with_names"]   = ' [%1$d/%2$d: %3$s]';
-$vocab["registration_level_unlimited"]            = ' [%1$d]';
-$vocab["registration_level_unlimited_with_names"] = ' [%1$d: %2$s]';
+$vocab["registration_level_limited"]              = " [{registered}/{limit}]";
+$vocab["registration_level_limited_with_names"]   = " [{registered}/{limit}: {names}]";
+$vocab["registration_level_unlimited"]            = " [{registered}]";
+$vocab["registration_level_unlimited_with_names"] = " [{registered}: {names}]";
 $vocab["exit_kiosk_mode_confirm"] = "¿Salir del modo quiosco?";
 $vocab["close"]              = "Cerrar";
 $vocab["ok"]                 = "Aceptar";
@@ -604,7 +604,7 @@ $vocab["and_n_more"]              = "y %s más";  // %s rather than %d because n
 $vocab["sure"]                    = "¿Está seguro?";
 $vocab["YES"]                     = "SÍ";
 $vocab["NO"]                      = "NO";
-$vocab["delarea"]                 = "Debe eliminar todas las salas antes de eliminar esta área<p>";
+$vocab["delarea"]                 = "Debe eliminar todas las salas antes de eliminar esta área.";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Acerca de MRBS";

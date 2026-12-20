@@ -8,7 +8,8 @@ It is a sensible precaution to take a backup of your database before the upgrade
 
 1. Take a backup of your database, just in case.
 2. Take a backup copy of your existing mrbs directory on your web server.
-3. Upload all the files and directories, except the config file, in the web directory of the release to a new directory on your server. Copy your `config.inc.php` file from your old directory to the new one. If you are upgrading from MRBS 1.4.7 or earlier, the structure of the config file has changed and you should create a new config file based on `config.inc.php-sample`.
+3. Upload all the files and directories, except the config file, in the web directory of the release to a new directory on your server. (Do not overwrite
+the old directory as some upgrades require the removal of existing files and sub-directories.) Copy your `config.inc.php` file from your old directory to the new one. If you are upgrading from MRBS 1.4.7 or earlier, the structure of the config file has changed and you should create a new config file based on `config.inc.php-sample`.
 4. Go to MRBS in your browser. If a database upgrade is required, you will be prompted for a database (note database, not MRBS) username and password.
 5. Rename your directories so that the new one becomes the working one.
 
@@ -16,6 +17,23 @@ MRBS database upgrades are in general not backwards compatible, ie you won't be 
 
 See [INSTALL.md](INSTALL.md) for advice about creating a fresh `config.inc.php`
 when upgrading MRBS, especially for a major version change.
+
+## Upgrading to MRBS 1.14.0
+
+- Config authentication no longer provides example accounts by default. Configure
+  your own `$auth['user']` entries in `config.inc.php`.
+- POP3 USER/PASS authentication now requires an encrypted connection. Configure
+  `$pop3_host` and `$pop3_port` for SSL/TLS, or explicitly set
+  `$pop3_allow_insecure_auth = true` to permit plaintext passwords.
+- Authenticated SMTP now requires TLS by default, even if `$smtp_settings['secure']`
+  is empty. Configure TLS or explicitly set `$smtp_settings['allow_insecure_auth']`
+  to `true` to permit authentication without requiring TLS.
+- LDAP password binds now require StartTLS or LDAPS. Configure TLS or explicitly set
+  `$ldap_allow_insecure_auth = true` to permit plaintext password binds. If StartTLS
+  is enabled and negotiation fails, MRBS never falls back to plaintext.
+
+The insecure POP3, LDAP and SMTP options can expose passwords on the network and should
+only be used where that risk is understood.
 
 
 ## Upgrading to MRBS 1.13.0

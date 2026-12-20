@@ -103,6 +103,9 @@ $zoneinfo_expiry = 60*60*24*7;    // 7 days
 /*******************
  * Database settings
  ******************/
+// SECURITY NOTE: as an added precaution it is recommended to keep the database
+// details in a separate file outside the web root and then include it in this file.
+
 // Which database system: "pgsql"=PostgreSQL, "mysql"=MySQL
 // ("mysqli" is also supported for historical reasons and is mapped to "mysql")
 $dbsys = "mysql";
@@ -1208,10 +1211,7 @@ $auth["admin"][] = "administrator"; // A username from the user list. Useful
 
 // 'auth_config' user database
 // Format: $auth["user"]["name"] = "password";
-unset($auth["user"]);              // Include this when copying to config.inc.php
-$auth["user"]["administrator"] = "secret";
-$auth["user"]["alice"] = "a";
-$auth["user"]["bob"] = "b";
+$auth["user"] = array();
 
 // 'session_http' configuration settings
 $auth["realm"]  = "mrbs";
@@ -1356,6 +1356,9 @@ $ldap_v3 = true;
 // This can be an array.
 $ldap_tls = false;
 
+// Allow LDAP password binds over an unencrypted connection.  This can be an array.
+$ldap_allow_insecure_auth = false;
+
 // Support configuring a TLS client certificate/key from within MRBS.
 // Requires PHP 7.1.0 or later
 //$ldap_client_cert = 'path-to-cert.crt';
@@ -1481,6 +1484,8 @@ $auth["imap_php"]["hostname"] = "localhost";
 $pop3_host = "pop3-server-name";
 // The POP3 server port
 $pop3_port = "110";
+// Allow USER/PASS authentication without an encrypted connection.
+$pop3_allow_insecure_auth = false;
 
 // 'auth_smtp' configuration settings
 $auth['smtp']['server'] = 'myserver.example.org';
@@ -1759,6 +1764,9 @@ $allow_cli = false;
 // replaced by '****', unless they are the empty string ''.
 $auth['log_credentials'] = false;
 
+// A list of usernames allowed to use check_lanuage.php. Note, they also have to be admins.
+$auth['check_language_users'] = [];
+
 
 /**********************************************
  * Email settings
@@ -1920,10 +1928,10 @@ $mail_settings['qmail']['qmail-inject-path'] = '/usr/bin/qmail-inject';
 $smtp_settings['host'] = 'localhost';  // SMTP server
 $smtp_settings['port'] = 25;           // SMTP port number
 $smtp_settings['auth'] = false;        // Whether to use SMTP authentication
-$smtp_settings['secure'] = '';         // Encryption method: '', 'tls' or 'ssl' - note that 'tls' means TLS is used even if the SMTP
-                                       // server doesn't advertise it. Conversely if you specify '' and the server advertises TLS, TLS
-                                       // will be used, unless the 'disable_opportunistic_tls' configuration parameter shown below is
-                                       // set to true.
+$smtp_settings['allow_insecure_auth'] = false; // Allow SMTP authentication without requiring TLS
+$smtp_settings['secure'] = '';         // Encryption method: '', 'tls' or 'ssl'. With authentication enabled, '' requires
+                                       // STARTTLS unless allow_insecure_auth is true. Otherwise '' uses opportunistic TLS
+                                       // unless disable_opportunistic_tls is true.
 $smtp_settings['username'] = '';       // Username (if using authentication)
 $smtp_settings['password'] = '';       // Password (if using authentication)
 

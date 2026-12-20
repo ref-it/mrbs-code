@@ -17,7 +17,7 @@ $vocab["report"]             = "Report";
 $vocab["admin"]              = "Admin";
 $vocab["help"]               = "Help";
 $vocab["search"]             = "Search";
-$vocab["outstanding"]        = "{0, plural, zero {No pending bookings} one {# pending booking} other {# pending bookings}}";
+$vocab["outstanding"]        = "{0, plural, =0 {No pending bookings} one {# pending booking} other {# pending bookings}}";
 
 // Used in index.php
 $vocab["bookingsfor"]        = "Bookings for";
@@ -55,10 +55,10 @@ $vocab["create_new_booking"] = "Create a new booking";
 $vocab["select_area"]        = "Select area";
 $vocab["select_room"]        = "Select room";
 $vocab["all"]                = "<all>";
-$vocab["registration_level_limited"]              = ' [%1$d/%2$d]';
-$vocab["registration_level_limited_with_names"]   = ' [%1$d/%2$d: %3$s]';
-$vocab["registration_level_unlimited"]            = ' [%1$d]';
-$vocab["registration_level_unlimited_with_names"] = ' [%1$d: %2$s]';
+$vocab["registration_level_limited"]              = " [{registered}/{limit}]";
+$vocab["registration_level_limited_with_names"]   = " [{registered}/{limit}: {names}]";
+$vocab["registration_level_unlimited"]            = " [{registered}]";
+$vocab["registration_level_unlimited_with_names"] = " [{registered}: {names}]";
 $vocab["exit_kiosk_mode_confirm"]    = "Exit kiosk mode?";
 $vocab["close"]              = "Close";
 $vocab["ok"]                 = "OK";
@@ -419,7 +419,6 @@ $vocab["action"]                = "Action";
 $vocab["user"]                  = "User";
 $vocab["administrator"]         = "Administrator";
 $vocab["unknown"]               = "Unknown";
-$vocab["ok"]                    = "OK";
 $vocab["show_my_entries"]       = "Click to display my upcoming entries";
 $vocab["no_users_initial"]      = "Welcome to MRBS!";
 $vocab["no_users_create_first_admin"] = "Before you can do anything else you need to create an admin " .
@@ -490,7 +489,6 @@ $vocab["delete_entries_warning"] = "WARNING!  This will delete all the entries m
                                    "Total number of entries that will be deleted: %s";
 $vocab["deleting_n_entries"]    = "Deleting %d entries ...";
 $vocab["delete_entries_failed"] = "The entries could not be deleted.";
-$vocab["cancel"]                = "Cancel";
 $vocab["registered"]            = "Registered";
 $vocab["na"]                    = "[N/A]";
 $vocab["compound_name"]            = '%1$s (%2$s)';  // 1: username, 2: display name
@@ -637,7 +635,7 @@ $vocab["and_n_more"]         = "and %s more";  // %s rather than %d because n is
 $vocab["sure"]               = "Are you sure?";
 $vocab["YES"]                = "YES";
 $vocab["NO"]                 = "NO";
-$vocab["delarea"]            = "You must delete all rooms in this area before you can delete it<p>";
+$vocab["delarea"]            = "You must delete all rooms in this area before you can delete it.";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "About MRBS";
@@ -728,6 +726,31 @@ $vocab["events_not_imported"]         = "events not imported";
 $vocab["range_separator"]       = " - ";  // For separating two dates/times in a range
 $vocab["year_range_separator"]  = "/";    // For separating two years in a range, eg 2025/26
 $vocab["date_time_separator"]   = ", ";   // For separating a date from a time
+
+// Used in check_language.php
+$vocab["language_file_checker"] = "Language file checker";
+$vocab["lang_checker_intro"]    = "This will report missing or untranslated strings in the language files. " .
+  "The reference language is {lang}.  To update the files the web user requires write permission on the files " .
+  "and directory.";
+$vocab["select_languages"]      = "Select one or more languages";
+$vocab["update_files"]          = "Update files";
+$vocab["dry_run"]               = "Dry run";
+$vocab["go"]                    = "Go";
+$vocab["checking_lang"]         = "Language: {lang}";
+$vocab["problem"]               = "Problem";
+$vocab["key"]                   = "Key";
+$vocab["value"]                 = "Value";
+$vocab["missing"]               = "Missing";
+$vocab["not_translated"]        = "Not translated?";
+$vocab["translated"]            = "Translated";
+$vocab["added_summary"]         = "{n, plural, =0 {No tokens have} one {# token has} other {# tokens have}} been added.";
+$vocab["duplicates_summary"]    = "There {n, plural, =0 {are no duplicate tokens} one {is # duplicate token} other {are # duplicate tokens}}.";
+$vocab["removed_summary"]       = "{n, plural, " .
+  "=0 {There are no obsolete tokens.} " .
+  "one {# obsolete token has been removed:} " .
+  "other {# obsolete tokens have been removed:}}";
+$vocab["ref_duplicate_tokens"]  = "Warning: the reference language ({lang}) has " .
+  "{n, plural, one{# duplicate token} other{# duplicate tokens}}:";
 
 // Used in DataTables
 $vocab["dt_all"]             = "All";
