@@ -55,6 +55,17 @@ Commit messages may follow the GitHub convention: the first line is a title, and
 - Keep any reporter credit and advisory or issue IDs given in the commit message, as they are part of the NEWS entry.
 - Write each NEWS.md list item as a complete, readable sentence fragment that a site administrator can understand without seeing the commit. Do not paste raw commit text, such as stray line breaks, bullet markers or internal file names, into NEWS.md.
 
+## Coding style
+
+Whitespace (2-space indentation, LF line endings, UTF-8, trailing-whitespace and final-newline handling) is defined by `.editorconfig`; use an editor that honours it. In addition, follow these conventions, which are used throughout the `web/` PHP code but which `.editorconfig` cannot express:
+
+- Opening braces go on their own line (Allman style), both for functions and for control structures, including the `else`, `elseif`, `catch` and `finally` keywords.
+- Prefer the long `array(...)` syntax over the short `[...]` form in the `web/` code. (Some newer files under `test/` use the short form; match the file you are editing.)
+- Put a space before the return-type colon in a function signature, e.g. `function foo() : string`.
+- Write a comparison against a literal in Yoda style, e.g. `if (false === $result)`.
+
+Where a particular file or area already differs, match the surrounding code rather than this list.
+
 ## Release process
 
 Releases are made from `main`, using the release tools in the `mrbs-tools` repository that sits alongside this one.
@@ -67,5 +78,6 @@ Releases are made from `main`, using the release tools in the `mrbs-tools` repos
 6. Tag with `tagrelease.pl X.Y.Z` from `mrbs-tools`. This creates a signed tag and lists the outgoing commits.
 7. Push `main` and the new tag to `origin` together.
 8. Prepare a release note for the GitHub release and present it for review before publishing. Follow the style of previous releases (see `gh release view vX.Y.Z`), using GitHub's richer markdown (headings, bold upgrade notes, bullet lists). Include any upgrade notes, security fixes with GHSA IDs and reporter credit, changes and bug fixes, then the closing "See NEWS.md or ChangeLog in the release for more details." and sign-off.
+9. After the GitHub release is published, post an announcement in GitHub Discussions, in the `Announcements` category, titled `MRBS X.Y.Z`. Its body is the release note, with the opening line linking to the release, e.g. `This is a minor [release](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/vX.Y.Z) of MRBS.` See previous announcements for the style.
 
 Never commit without GPG signing; if signing fails, ask the user to unlock their key.

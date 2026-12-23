@@ -313,7 +313,7 @@ function get_room_id($location, &$error)
       }
       else
       {
-        echo get_vocab("creating_new_area") . " '" . escape_html($location_area) . "'<br>\n";
+        echo get_vocab('creating_new_area', ['area' => escape_html($location_area)]) . "<br>\n";
         $error_add_area = '';
         $area_id = mrbsAddArea($location_area, $error_add_area);
         if ($area_id === false)
@@ -341,7 +341,7 @@ function get_room_id($location, &$error)
     }
     else
     {
-      echo get_vocab("creating_new_room") . " '" . escape_html($location_room) . "'<br>\n";
+      echo get_vocab('creating_new_room', ['room' => escape_html($location_room)]) . "<br>\n";
       $error_add_room = '';
       $room_id = mrbsAddRoom($location_room, $area_id, $error_add_room);
       if ($room_id === false)
@@ -853,7 +853,10 @@ function get_details($file)
 
   if (is_string($file))
   {
-    list($result['wrapper']) = explode('://', $file, 2);
+    // The URL has already been validated as http(s) by url_validate_remote().  Derive the stream
+    // wrapper from the parsed scheme rather than from the raw string, so that the scheme the user
+    // typed can never be used to inject a different wrapper (eg php://, compress.zlib://).
+    $result['wrapper'] = mb_strtolower(parse_url($file, PHP_URL_SCHEME) ?? '');
     $result['files'] = get_file_details_url($file);
   }
   else
@@ -1267,7 +1270,15 @@ if (!empty($import))
         $n_success = 0;
         $n_failure = 0;
 
-        $handle = fopen($details['wrapper'] . '://' . $file['tmp_name'], 'rb');
+        // Remote files must be opened with open_remote_url(), which guards against SSRF
+        if (in_array($details['wrapper'], array('http', 'https')))
+        {
+          $handle = open_remote_url($file['name']);
+        }
+        else
+        {
+          $handle = fopen($details['wrapper'] . '://' . $file['tmp_name'], 'rb');
+        }
 
         if ($handle === false)
         {
@@ -1283,10 +1294,10 @@ if (!empty($import))
           fclose($handle);
 
           echo "<p>\n";
-          echo "$n_success " . get_vocab("events_imported");
+          echo get_vocab('events_imported', ['n' => $n_success]);
           if ($n_failure > 0)
           {
-            echo "<br>\n$n_failure " . get_vocab("events_not_imported");
+            echo "<br>\n" . get_vocab('events_not_imported', ['n' => $n_failure]);
           }
           echo "</p>\n";
         }
